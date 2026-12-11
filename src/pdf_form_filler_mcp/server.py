@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import json
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer
+except ImportError:  # mcp < 2.0
+    from mcp.server.fastmcp import FastMCP as MCPServer
 
 from . import core
 
-mcp = FastMCP("pdf-form-filler-mcp")
+mcp = MCPServer("pdf-form-filler-mcp")
 
 
 @mcp.tool()
